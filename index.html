@@ -439,6 +439,48 @@
             letter-spacing: 0.02em;
         }
 
+        /* ── EMAIL FIELD ── */
+        .email-section {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .email-section-label {
+            font-size: 0.82rem;
+            color: var(--mid-gray);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--divider);
+            border-radius: 3px;
+            background: var(--off-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 250ms ease;
+        }
+
+        .email-input:focus {
+            border-color: var(--gold);
+        }
+
+        .email-input::placeholder {
+            color: var(--mid-gray);
+        }
+
+        .save-status {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            min-height: 20px;
+            color: var(--mid-gray);
+        }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 600px) {
             .hero {
@@ -484,6 +526,13 @@
         Main Mind Automations &mdash; Intelligent. Elevated. Effortless.
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+    const _sb = window.supabase.createClient(
+        'https://rknocusxicxhpvukykgg.supabase.co',
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJrbm9jdXN4aWN4aHB2dWt5a2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NTExNzYsImV4cCI6MjA5MjAyNzE3Nn0.n5GGZipWE7oaToYv1Cspm6b869k0J15OCbcP47hM6QY'
+    );
+    </script>
     <script>
     (function() {
         // ── QUESTIONS ──
@@ -701,7 +750,12 @@
             html += '</div>';
 
             html += '<div class="gold-divider"></div>';
-            html += '<a href="https://cal.com/sara-s-uzpykn/15min" target="_blank" rel="noopener" class="btn-cta">Kostenlose Erstberatung anfragen</a>';
+            html += '<div class="email-section">';
+            html += '<label class="email-section-label">Deine E-Mail-Adresse (optional) — wir schicken dir dein Ergebnis zu</label>';
+            html += '<input type="email" id="emailInput" class="email-input" placeholder="deine@email.de">';
+            html += '</div>';
+            html += '<button class="btn-cta" id="ctaBtn">Kostenlose Erstberatung anfragen</button>';
+            html += '<div class="save-status" id="saveStatus"></div>';
             html += '<br><button class="btn-restart">Quiz wiederholen</button>';
             html += '</div>';
 
@@ -714,6 +768,27 @@
                         bar.style.width = bar.dataset.width;
                     });
                 });
+            });
+
+            // CTA: save to Supabase then open cal.com
+            container.querySelector('#ctaBtn').addEventListener('click', async function() {
+                const email = document.getElementById('emailInput').value.trim();
+                const status = document.getElementById('saveStatus');
+                const answerData = questions.map(function(q, i) {
+                    return { category: q.category, answer: q.options[answers[i]].label };
+                });
+                try {
+                    await _sb.from('quiz_submissions').insert({
+                        email: email || null,
+                        score: pct,
+                        result_label: resultLabel,
+                        answers: answerData
+                    });
+                    status.textContent = '✓ Ergebnis gespeichert';
+                } catch(e) {
+                    // fail silently — don't block the user
+                }
+                window.open('https://cal.com/sara-s-uzpykn/15min', '_blank');
             });
 
             // Restart
