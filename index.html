@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatisierungs-Check | Main Mind Automations</title>
+    <meta name="description" content="Finde in 2 Minuten heraus, ob sich Automatisierung für dein Unternehmen lohnt. Kostenloser Schnellcheck von Main Mind Automations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #3C3C3A;
+            --gold: #C4A882;
+            --off-white: #F0EFED;
+            --mid-gray: #7A7A78;
+            --white: #FFFFFF;
+            --deep-charcoal: #1E1E1C;
+            --divider: #E5E4E2;
+            --card-shadow: 0 2px 16px rgba(60,60,58,0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            color: var(--charcoal);
+            background-color: var(--off-white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 32px;
+            background: var(--white);
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 1.25rem;
+            letter-spacing: 0.08em;
+            color: var(--charcoal);
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px 48px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+            padding: 6px 16px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.3;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--mid-gray);
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        /* ── QUIZ CONTAINER ── */
+        .quiz-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 24px 96px;
+        }
+
+        /* ── PROGRESS ── */
+        .progress-bar {
+            width: 100%;
+            height: 2px;
+            background: var(--divider);
+            margin-bottom: 48px;
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width 400ms ease-in-out;
+        }
+
+        .progress-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--mid-gray);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* ── QUESTION CARD ── */
+        .question-card {
+            background: var(--white);
+            border-radius: 4px;
+            padding: 48px 40px;
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeUp 400ms ease-out forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .question-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            color: var(--charcoal);
+            margin-bottom: 32px;
+        }
+
+        /* ── OPTIONS ── */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--off-white);
+            border: 1px solid var(--divider);
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            text-align: left;
+            transition: border-color 250ms ease, background 250ms ease;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .option-btn.selected {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 3px;
+            border: 1px solid var(--divider);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--mid-gray);
+            flex-shrink: 0;
+            transition: border-color 250ms ease, color 250ms ease, background 250ms ease;
+        }
+
+        .option-btn:hover .option-letter,
+        .option-btn.selected .option-letter {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(196,168,130,0.08);
+        }
+
+        /* ── NAV BUTTONS ── */
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+        }
+
+        .btn-back {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: var(--mid-gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: color 250ms ease;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-back:hover {
+            color: var(--charcoal);
+        }
+
+        .btn-back:disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .btn-next {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            color: var(--white);
+            background: var(--charcoal);
+            border: none;
+            border-radius: 3px;
+            padding: 12px 32px;
+            cursor: pointer;
+            transition: background 250ms ease, opacity 250ms ease;
+        }
+
+        .btn-next:hover {
+            background: var(--deep-charcoal);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        /* ── RESULT ── */
+        .result-card {
+            background: var(--white);
+            border-radius: 4px;
+            padding: 56px 40px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeUp 400ms ease-out forwards;
+        }
+
+        .result-score {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            margin-bottom: 32px;
+        }
+
+        .result-score-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 2.2rem;
+            color: var(--charcoal);
+        }
+
+        .result-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .result-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 1.8rem;
+            line-height: 1.3;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+        }
+
+        .result-text {
+            font-size: 1rem;
+            color: var(--mid-gray);
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto 40px;
+        }
+
+        .result-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .category-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .category-label {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--mid-gray);
+            min-width: 140px;
+        }
+
+        .category-bar-bg {
+            flex: 1;
+            height: 4px;
+            background: var(--divider);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .category-bar-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: width 600ms ease-out;
+        }
+
+        .category-value {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* Gold divider */
+        .gold-divider {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 32px auto;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            color: var(--white);
+            background: var(--charcoal);
+            border: none;
+            border-radius: 3px;
+            padding: 14px 40px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 250ms ease;
+        }
+
+        .btn-cta:hover {
+            background: var(--deep-charcoal);
+        }
+
+        .btn-restart {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.82rem;
+            color: var(--mid-gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-top: 16px;
+            padding: 8px;
+            transition: color 250ms ease;
+        }
+
+        .btn-restart:hover {
+            color: var(--charcoal);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--divider);
+            font-size: 0.78rem;
+            color: var(--mid-gray);
+            letter-spacing: 0.02em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 56px 20px 32px;
+            }
+
+            .question-card,
+            .result-card {
+                padding: 32px 24px;
+            }
+
+            .category-label {
+                min-width: 100px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo-text">MAIN MIND <span>Automations</span></div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="badge">Kostenloser Schnellcheck</div>
+        <h1>Lohnt sich Automatisierung für dein Unternehmen?</h1>
+        <p>Beantworte 8 kurze Fragen und finde heraus, wie viel Potenzial in deinen Prozessen steckt.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <div class="quiz-wrapper">
+        <div class="progress-label"><span id="stepLabel">Frage 1 von 8</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div id="quizContainer"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        Main Mind Automations &mdash; Intelligent. Elevated. Effortless.
+    </footer>
+
+    <script>
+    (function() {
+        // ── QUESTIONS ──
+        const questions = [
+            {
+                category: "Zeitaufwand",
+                text: "Wie viel Zeit verbringst du oder dein Team pro Woche mit wiederkehrenden manuellen Aufgaben?",
+                options: [
+                    { label: "Unter 2 Stunden", score: 1 },
+                    { label: "2 bis 5 Stunden", score: 2 },
+                    { label: "5 bis 15 Stunden", score: 3 },
+                    { label: "Mehr als 15 Stunden", score: 4 }
+                ]
+            },
+            {
+                category: "Bestehende Lösungen",
+                text: "Gibt es bereits eine App oder Website, die deine zeit- oder kostenintensive Aufgabe lösen könnte?",
+                options: [
+                    { label: "Ja, und wir nutzen sie bereits vollständig", score: 1 },
+                    { label: "Ja, aber sie deckt unsere Bedürfnisse nicht vollständig ab", score: 2 },
+                    { label: "Es gibt Tools, aber sie passen nicht oder werden nicht genutzt", score: 3 },
+                    { label: "Nein — wir behelfen uns komplett manuell", score: 4 }
+                ]
+            },
+            {
+                category: "Fehleranfälligkeit",
+                text: "Wie oft passieren Fehler bei manuellen Prozessen — z. B. vergessene E-Mails, falsche Daten, doppelte Einträge?",
+                options: [
+                    { label: "Selten bis nie", score: 1 },
+                    { label: "Ab und zu, aber beherrschbar", score: 2 },
+                    { label: "Regelmäßig — es kostet Nerven", score: 3 },
+                    { label: "Häufig — es führt zu echten Problemen", score: 4 }
+                ]
+            },
+            {
+                category: "Toollandschaft",
+                text: "Wie viele verschiedene Tools nutzt du, zwischen denen Daten manuell übertragen werden?",
+                options: [
+                    { label: "1 bis 2 Tools, alles zentral", score: 1 },
+                    { label: "3 bis 5 Tools, teilweise verknüpft", score: 2 },
+                    { label: "5 bis 10 Tools, viel Copy-Paste", score: 3 },
+                    { label: "Über 10 Tools, kaum Verbindungen", score: 4 }
+                ]
+            },
+            {
+                category: "Skalierung",
+                text: "Würde dein aktueller Workflow noch funktionieren, wenn sich die Auftragslage verdoppelt?",
+                options: [
+                    { label: "Kein Problem — alles skaliert mit", score: 1 },
+                    { label: "Wird eng, aber machbar", score: 2 },
+                    { label: "Wir bräuchten zusätzliche Mitarbeiter", score: 3 },
+                    { label: "Es würde zusammenbrechen", score: 4 }
+                ]
+            },
+            {
+                category: "Teamgröße",
+                text: "Wie groß ist dein Team, das von Automatisierung profitieren könnte?",
+                options: [
+                    { label: "Nur ich allein", score: 1 },
+                    { label: "2 bis 5 Personen", score: 2 },
+                    { label: "6 bis 20 Personen", score: 3 },
+                    { label: "Mehr als 20 Personen", score: 4 }
+                ]
+            },
+            {
+                category: "Kundenerlebnis",
+                text: "Gibt es Stellen, an denen Kunden warten müssen, weil Prozesse intern stocken?",
+                options: [
+                    { label: "Nein, alles läuft reibungslos", score: 1 },
+                    { label: "Selten, aber es kommt vor", score: 2 },
+                    { label: "Regelmäßig — z. B. bei Angeboten oder Rückmeldungen", score: 3 },
+                    { label: "Oft — Kunden beschweren sich darüber", score: 4 }
+                ]
+            },
+            {
+                category: "Bereitschaft",
+                text: "Wie offen bist du dafür, bestehende Abläufe zu verändern und neu zu denken?",
+                options: [
+                    { label: "Eher vorsichtig — wir ändern ungern etwas", score: 1 },
+                    { label: "Offen, wenn der Nutzen klar ist", score: 2 },
+                    { label: "Sehr offen — wir suchen aktiv nach Verbesserung", score: 3 },
+                    { label: "Wir sind bereit, jetzt etwas zu verändern", score: 4 }
+                ]
+            }
+        ];
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let current = 0;
+        let answers = new Array(questions.length).fill(null);
+
+        const container = document.getElementById('quizContainer');
+        const progressFill = document.getElementById('progressFill');
+        const stepLabel = document.getElementById('stepLabel');
+
+        function updateProgress() {
+            const pct = ((current + 1) / questions.length) * 100;
+            progressFill.style.width = pct + '%';
+            stepLabel.textContent = 'Frage ' + (current + 1) + ' von ' + questions.length;
+        }
+
+        function renderQuestion() {
+            const q = questions[current];
+            const selected = answers[current];
+
+            let html = '<div class="question-card">';
+            html += '<div class="question-number">' + q.category + '</div>';
+            html += '<div class="question-text">' + q.text + '</div>';
+            html += '<div class="options">';
+
+            q.options.forEach(function(opt, i) {
+                const sel = selected === i ? ' selected' : '';
+                html += '<button class="option-btn' + sel + '" data-index="' + i + '">';
+                html += '<span class="option-letter">' + letters[i] + '</span>';
+                html += '<span>' + opt.label + '</span>';
+                html += '</button>';
+            });
+
+            html += '</div>';
+
+            html += '<div class="quiz-nav">';
+            html += '<button class="btn-back"' + (current === 0 ? ' disabled' : '') + '>Zurück</button>';
+
+            if (current === questions.length - 1) {
+                html += '<button class="btn-next"' + (selected === null ? ' disabled' : '') + '>Ergebnis anzeigen</button>';
+            } else {
+                html += '<button class="btn-next"' + (selected === null ? ' disabled' : '') + '>Weiter</button>';
+            }
+
+            html += '</div></div>';
+
+            container.innerHTML = html;
+            updateProgress();
+
+            // Bind option clicks
+            container.querySelectorAll('.option-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    answers[current] = idx;
+                    renderQuestion();
+                });
+            });
+
+            // Bind nav
+            container.querySelector('.btn-back').addEventListener('click', function() {
+                if (current > 0) { current--; renderQuestion(); }
+            });
+
+            container.querySelector('.btn-next').addEventListener('click', function() {
+                if (answers[current] === null) return;
+                if (current < questions.length - 1) {
+                    current++;
+                    renderQuestion();
+                } else {
+                    renderResult();
+                }
+            });
+        }
+
+        function renderResult() {
+            // Calculate scores
+            let total = 0;
+            let categoryScores = {};
+
+            questions.forEach(function(q, i) {
+                const score = q.options[answers[i]].score;
+                total += score;
+                categoryScores[q.category] = score;
+            });
+
+            const maxScore = questions.length * 4;
+            const pct = Math.round((total / maxScore) * 100);
+
+            // Determine result tier
+            let resultLabel, resultTitle, resultText;
+
+            if (pct <= 30) {
+                resultLabel = 'Niedriges Potenzial';
+                resultTitle = 'Deine Prozesse laufen bereits gut';
+                resultText = 'Aktuell gibt es wenig Handlungsbedarf. Deine Abläufe sind schlank und funktionieren. Behalte das Thema Automatisierung im Blick — mit wachsendem Geschäft ändern sich die Anforderungen.';
+            } else if (pct <= 55) {
+                resultLabel = 'Moderates Potenzial';
+                resultTitle = 'Gezielte Automatisierung kann sich lohnen';
+                resultText = 'Es gibt einzelne Bereiche, in denen Automatisierung spürbar Zeit sparen und Fehler reduzieren kann. Ein gezielter Einstieg mit ein bis zwei Workflows wäre der richtige nächste Schritt.';
+            } else if (pct <= 80) {
+                resultLabel = 'Hohes Potenzial';
+                resultTitle = 'Automatisierung würde einen echten Unterschied machen';
+                resultText = 'Deine Prozesse binden spürbar Zeit und Ressourcen. Durch intelligente Automatisierung könntest du dein Team entlasten, Fehler reduzieren und dein Wachstum absichern.';
+            } else {
+                resultLabel = 'Sehr hohes Potenzial';
+                resultTitle = 'Du lässt gerade echtes Potenzial liegen';
+                resultText = 'Manuelle Prozesse bremsen dein Unternehmen messbar aus. Automatisierung ist hier kein Nice-to-have, sondern ein strategischer Hebel für Effizienz, Qualität und Skalierung.';
+            }
+
+            // Hide progress
+            stepLabel.textContent = 'Dein Ergebnis';
+            progressFill.style.width = '100%';
+
+            let html = '<div class="result-card">';
+            html += '<div class="result-score"><span class="result-score-value">' + pct + '%</span></div>';
+            html += '<div class="result-label">' + resultLabel + '</div>';
+            html += '<div class="result-title">' + resultTitle + '</div>';
+            html += '<div class="result-text">' + resultText + '</div>';
+
+            // Category breakdown
+            html += '<div class="result-categories">';
+            Object.keys(categoryScores).forEach(function(cat) {
+                const val = categoryScores[cat];
+                const barPct = (val / 4) * 100;
+                html += '<div class="category-row">';
+                html += '<span class="category-label">' + cat + '</span>';
+                html += '<div class="category-bar-bg"><div class="category-bar-fill" style="width:0%" data-width="' + barPct + '%"></div></div>';
+                html += '<span class="category-value">' + val + '/4</span>';
+                html += '</div>';
+            });
+            html += '</div>';
+
+            html += '<div class="gold-divider"></div>';
+            html += '<a href="https://cal.com/sara-s-uzpykn/15min" target="_blank" rel="noopener" class="btn-cta">Kostenlose Erstberatung anfragen</a>';
+            html += '<br><button class="btn-restart">Quiz wiederholen</button>';
+            html += '</div>';
+
+            container.innerHTML = html;
+
+            // Animate bars
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    container.querySelectorAll('.category-bar-fill').forEach(function(bar) {
+                        bar.style.width = bar.dataset.width;
+                    });
+                });
+            });
+
+            // Restart
+            container.querySelector('.btn-restart').addEventListener('click', function() {
+                current = 0;
+                answers = new Array(questions.length).fill(null);
+                renderQuestion();
+            });
+        }
+
+        // Start
+        renderQuestion();
+    })();
+    </script>
+
+</body>
+</html>
